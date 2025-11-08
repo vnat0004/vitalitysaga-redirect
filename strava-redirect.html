@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting to VitalitySaga...</title>
+    <script>
+        // Extract query parameters from current URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const error = urlParams.get('error');
+        
+        // Redirect to our custom URL scheme
+        if (code) {
+            window.location.href = 'vitalitysaga://strava?code=' + encodeURIComponent(code);
+        } else if (error) {
+            window.location.href = 'vitalitysaga://strava?error=' + encodeURIComponent(error);
+        } else {
+            // Fallback if no parameters
+            window.location.href = 'vitalitysaga://strava';
+        }
+    </script>
+</head>
+<body>
+    <p>Redirecting to VitalitySaga...</p>
+    <p>If you are not redirected automatically, please return to the app.</p>
+</body>
+</html>
